@@ -3,249 +3,322 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Luiz Melque - QA Analyst Jr.</title>
-<meta name="description" content="Portfólio de Luiz Melque Almeida de Jesus, QA Analyst Jr. — testes manuais, API testing e automação com Cypress e Playwright.">
+<title>Luiz Melque — QA Analyst Jr.</title>
+<meta name="description" content="Portfólio de Luiz Melque Almeida de Jesus, QA Analyst Jr. — testes manuais, exploratórios, de API e automação com Cypress e Selenium.">
+<meta name="theme-color" content="#101113">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,340;0,440;0,560;0,640;1,440&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0F1417;
-    --panel:#161D21;
-    --panel-2:#131A1D;
-    --border:#29333A;
-    --text:#E9EEF0;
-    --muted:#8FA0A6;
-    --pass:#4ADE94;
-    --pending:#E8B339;
-    --link:#5EB1EF;
-    --radius:6px;
-    --maxw:960px;
+    --bg:#101113;
+    --bg-alt:#17181B;
+    --surface:#1C1E22;
+    --ink:#F3F1EB;
+    --text:#C7C8CC;
+    --muted:#797C82;
+    --line:#2A2C31;
+    --accent:#96A7EF;
+    --accent-dim:#6B7395;
+    --crimson:#E2543D;
+    --green:#3ECF8E;
+    --maxw:700px;
+    --maxw-wide:1440px;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
   body{
-    background:var(--ink);
+    background:var(--bg);
     color:var(--text);
-    font-family:'Inter', sans-serif;
-    line-height:1.6;
+    font-family:'Manrope', sans-serif;
+    line-height:1.7;
     -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
-  body::before{
-    content:"";
-    position:fixed; inset:0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
-    background-size:40px 40px;
-    pointer-events:none;
-    z-index:0;
-  }
-  a{color:var(--link); text-decoration:none;}
-  a:hover{text-decoration:underline;}
-  h1,h2,h3{font-family:'Space Grotesk', sans-serif; font-weight:600; letter-spacing:-0.01em;}
-  .mono{font-family:'JetBrains Mono', monospace;}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+  a{color:var(--accent); text-decoration:none;}
+  h1,h2,h3{font-family:'Fraunces', serif; color:var(--ink); font-weight:440; letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+  .wrap-wide{max-width:var(--maxw-wide); margin:0 auto; padding:0 40px; position:relative; z-index:1;}
 
-  :focus-visible{outline:2px solid var(--link); outline-offset:3px;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--accent);
+    text-transform:uppercase; letter-spacing:0.12em;
+    margin-bottom:14px; display:block;
+  }
 
   /* ---------- NAV ---------- */
   nav{
-    position:sticky; top:0; z-index:50;
-    background:rgba(15,20,23,0.85);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--border);
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    padding:22px 0;
+    transition:background .3s ease, border-color .3s ease, padding .3s ease;
+    border-bottom:1px solid transparent;
   }
-  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:60px;}
-  .brand{font-family:'JetBrains Mono', monospace; font-size:14px; font-weight:600; color:var(--text);}
-  .brand span{color:var(--pass);}
-  nav ul{list-style:none; display:flex; gap:28px;}
-  nav ul a{color:var(--muted); font-size:14px; font-weight:500;}
-  nav ul a:hover{color:var(--text); text-decoration:none;}
-  .nav-toggle{display:none;}
+  nav.scrolled{
+    background:rgba(16,17,19,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:14px 0;
+  }
+  nav .wrap-wide{display:flex; align-items:center; justify-content:space-between;}
+  .brand{display:inline-flex; align-items:center; color:var(--ink);}
+  .brand svg{width:32px; height:32px; display:block;}
+  .brand:hover svg .brand-stroke{stroke:var(--accent);}
+  .brand-stroke{stroke:var(--ink); transition:stroke .2s ease;}
+  nav ul{list-style:none; display:flex; gap:34px;}
+  nav ul a{color:var(--text); font-size:14px; font-weight:500; position:relative;}
+  nav ul a::after{content:""; position:absolute; left:0; bottom:-3px; width:0; height:1px; background:var(--ink); transition:width .2s ease;}
+  nav ul a:hover::after{width:100%;}
+  .nav-toggle{display:none; background:none; border:none; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink); cursor:pointer;}
 
-  /* ---------- HERO / TERMINAL ---------- */
-  header.hero{padding:80px 0 64px;}
-  .eyebrow{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px; color:var(--pass);
-    text-transform:uppercase; letter-spacing:0.08em;
-    display:flex; align-items:center; gap:8px; margin-bottom:18px;
+  /* ---------- HERO ---------- */
+  header.hero{padding:176px 0 108px; position:relative; overflow:hidden;}
+  .hero-glow{
+    position:absolute; width:820px; height:820px; left:-260px; top:-320px;
+    background:radial-gradient(circle, rgba(150,167,239,0.11), rgba(150,167,239,0) 62%);
+    filter:blur(6px); pointer-events:none; z-index:0;
+    animation:driftGlow 17s ease-in-out infinite alternate;
   }
-  .eyebrow::before{content:"●"; font-size:9px;}
-  .hero h1{font-size:clamp(30px, 5vw, 46px); line-height:1.15; margin-bottom:14px;}
-  .hero .role{color:var(--muted); font-size:17px; max-width:560px; margin-bottom:8px;}
-  .hero .loc{color:var(--muted); font-size:14px; font-family:'JetBrains Mono', monospace; margin-bottom:34px;}
+  .hero-glow.two{
+    left:auto; right:-320px; top:60px; width:640px; height:640px;
+    background:radial-gradient(circle, rgba(148,150,156,0.09), rgba(148,150,156,0) 62%);
+    animation-duration:21s; animation-direction:alternate-reverse;
+  }
+  @keyframes driftGlow{
+    0%{transform:translate(0,0) scale(1);}
+    100%{transform:translate(70px,50px) scale(1.14);}
+  }
+  .hero-video{
+    position:absolute; top:118px; right:-64px; z-index:0;
+    width:48%; max-width:660px; height:430px;
+    pointer-events:none; overflow:hidden;
+    mask-image:radial-gradient(ellipse 72% 68% at 60% 42%, black 32%, transparent 76%);
+    -webkit-mask-image:radial-gradient(ellipse 72% 68% at 60% 42%, black 32%, transparent 76%);
+  }
+  .hero-video video{
+    width:100%; height:100%; object-fit:cover;
+    opacity:.14;
+    filter:grayscale(55%) contrast(1.08) brightness(.92);
+    mix-blend-mode:screen;
+  }
+  @media (max-width:1080px){ .hero-video{display:none;} }
+  .hero .status{
+    display:inline-flex; align-items:center; gap:9px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent);
+    text-transform:uppercase; letter-spacing:0.1em; margin-bottom:34px;
+    position:relative; z-index:1;
+  }
+  .hero .status::before{
+    content:""; width:7px; height:7px; border-radius:50%; background:var(--green);
+    animation:pulseDot 2.4s ease-in-out infinite;
+  }
+  @keyframes pulseDot{
+    0%,100%{box-shadow:0 0 0 0 rgba(62,207,142,0.55); opacity:1;}
+    50%{box-shadow:0 0 0 7px rgba(62,207,142,0); opacity:.65;}
+  }
 
-  .terminal{
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    overflow:hidden;
-    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+  .hero-name{
+    font-family:'Fraunces', serif; font-weight:560;
+    font-size:clamp(54px, 10vw, 148px);
+    line-height:0.96; letter-spacing:-0.02em; color:var(--ink);
+    margin-bottom:36px; position:relative; z-index:1;
   }
-  .terminal-bar{
-    display:flex; align-items:center; gap:8px;
-    padding:10px 14px;
-    background:var(--panel-2);
-    border-bottom:1px solid var(--border);
+  .nh-word{display:inline-block; white-space:nowrap;}
+  .nh-char{
+    display:inline-block; opacity:0; transform:translateY(26px);
+    transition:opacity .65s cubic-bezier(.2,.6,.2,1), transform .65s cubic-bezier(.2,.6,.2,1);
   }
-  .dot{width:10px; height:10px; border-radius:50%;}
-  .dot.red{background:#E5665A;}
-  .dot.yellow{background:#E8B339;}
-  .dot.green{background:#4ADE94;}
-  .terminal-title{
-    margin-left:8px; font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted);
-  }
-  .terminal-body{
-    padding:22px 20px 26px;
-    font-family:'JetBrains Mono', monospace;
-    font-size:13.5px;
-    min-height:210px;
-  }
-  .terminal-line{margin-bottom:6px; white-space:pre-wrap; word-break:break-word;}
-  .prompt-char{color:var(--pass);}
-  .cmd-text{color:var(--text);}
-  .cursor{display:inline-block; width:7px; height:14px; background:var(--pass); vertical-align:middle; margin-left:2px; animation:blink 1s step-end infinite;}
-  @keyframes blink{50%{opacity:0;}}
-  .out-line{color:var(--muted); display:flex; gap:8px; align-items:flex-start;}
-  .out-line .icon{flex-shrink:0;}
-  .out-line.pass .icon{color:var(--pass);}
-  .out-line.pending .icon{color:var(--pending);}
-  .out-line .label{color:var(--text);}
-  .summary-line{margin-top:10px; padding-top:10px; border-top:1px dashed var(--border); color:var(--muted);}
-  .summary-line b{color:var(--pass);}
+  .hero-name.revealed .nh-char{opacity:1; transform:none;}
 
-  .hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px;}
+  .hero h2.tagline{
+    font-size:clamp(24px, 3.2vw, 36px);
+    line-height:1.3; font-weight:440; max-width:20ch;
+    margin-bottom:30px; position:relative; z-index:1;
+  }
+  .mark{position:relative; font-style:italic; white-space:nowrap;}
+  .mark svg{position:absolute; left:-6%; top:-22%; width:112%; height:150%; overflow:visible; pointer-events:none;}
+  .mark svg path{
+    fill:none; stroke:var(--crimson); stroke-width:2.5; stroke-linecap:round;
+    stroke-dasharray:340; stroke-dashoffset:340;
+    transition:stroke-dashoffset 1.1s cubic-bezier(.4,.1,.2,1) .3s;
+  }
+  .mark.inked svg path{stroke-dashoffset:0;}
+
+  .hero .role{color:var(--text); font-size:17px; max-width:52ch; margin-bottom:8px; position:relative; z-index:1;}
+  .hero .role strong{color:var(--ink); font-weight:600;}
+  .hero .loc{color:var(--muted); font-size:14px; font-family:'IBM Plex Mono', monospace; margin-bottom:44px; position:relative; z-index:1;}
+
+  .hero-cta{display:flex; flex-wrap:wrap; align-items:center; gap:22px; position:relative; z-index:1;}
   .btn{
-    font-family:'Inter', sans-serif; font-size:14px; font-weight:600;
-    padding:11px 20px; border-radius:var(--radius);
-    border:1px solid var(--border);
+    font-family:'Manrope', sans-serif; font-size:15px; font-weight:700;
+    padding:13px 26px; border-radius:3px;
+    background:var(--ink); color:var(--bg);
     display:inline-flex; align-items:center; gap:8px;
-    transition:border-color .15s ease, background .15s ease;
+    transition:background .15s ease, transform .15s ease, color .15s ease;
   }
-  .btn:hover{text-decoration:none; border-color:var(--pass);}
-  .btn-primary{background:var(--pass); color:#0F1417; border-color:var(--pass); font-weight:700;}
-  .btn-primary:hover{background:#3fc985; border-color:#3fc985;}
-  .btn-ghost{color:var(--text);}
+  .btn:hover{background:var(--crimson); color:var(--ink); transform:translateY(-1px);}
+  .link-ghost{
+    font-size:14.5px; font-weight:600; color:var(--text);
+    position:relative; padding-bottom:2px; border-bottom:1px solid var(--line);
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .link-ghost:hover{color:var(--ink); border-color:var(--ink);}
 
   /* ---------- SECTION SHELL ---------- */
-  section{padding:56px 0;}
-  .suite-head{
-    display:flex; align-items:baseline; gap:14px; margin-bottom:26px;
-    border-bottom:1px solid var(--border); padding-bottom:14px;
-  }
-  .suite-head h2{font-size:22px;}
-  .suite-tag{
-    font-family:'JetBrains Mono', monospace; font-size:11px;
-    color:var(--ink); background:var(--pass);
-    padding:3px 8px; border-radius:4px; font-weight:700;
-    text-transform:uppercase; letter-spacing:0.04em;
-  }
-  .suite-tag.pending{background:var(--pending);}
-  .suite-path{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted); margin-left:auto;}
+  section{padding:100px 0;}
+  section.band{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .sec-head{margin-bottom:52px;}
+  .sec-head h2{font-size:clamp(26px, 3.2vw, 36px);}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:none;}
 
   /* ---------- ABOUT ---------- */
-  .about-grid{display:grid; grid-template-columns:1.5fr 1fr; gap:40px;}
-  .about-grid p{color:var(--muted); margin-bottom:16px; font-size:15.5px;}
-  .about-grid strong{color:var(--text);}
-  .diff-box{
-    background:var(--panel); border:1px solid var(--border); border-left:3px solid var(--pending);
-    border-radius:var(--radius); padding:16px 18px; margin-top:18px;
-  }
-  .diff-box .tag{font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--pending); text-transform:uppercase; letter-spacing:.05em; display:block; margin-bottom:8px;}
-  .diff-box p{color:var(--muted); font-size:14px; margin-bottom:0;}
-  .side-card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; margin-bottom:16px;}
-  .side-card h3{font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-family:'JetBrains Mono', monospace; font-weight:600; margin-bottom:12px;}
-  .pill-list{display:flex; flex-wrap:wrap; gap:8px;}
-  .pill{
-    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text);
-    background:var(--panel-2); border:1px solid var(--border); padding:5px 10px; border-radius:4px;
-  }
-  .meta-row{display:flex; justify-content:space-between; font-size:14px; padding:6px 0; border-bottom:1px solid var(--border);}
+  .about-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:70px; align-items:start;}
+  .about p{margin-bottom:20px; font-size:16.5px; max-width:62ch;}
+  .about strong{color:var(--ink); font-weight:600;}
+  .about-side{background:var(--bg-alt); border:1px solid var(--line); border-radius:4px; padding:30px 32px;}
+  .about-side h3{font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-weight:500; margin-bottom:16px;}
+  .meta-list{margin-bottom:26px;}
+  .meta-list:last-child{margin-bottom:0;}
+  .meta-row{display:flex; justify-content:space-between; gap:16px; font-size:14px; padding:9px 0; border-bottom:1px solid var(--line);}
   .meta-row:last-child{border-bottom:none;}
   .meta-row span:first-child{color:var(--muted);}
+  .meta-row span:last-child{color:var(--text); text-align:right;}
+  .pill-list{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text);
+    background:var(--surface); border:1px solid var(--line); padding:5px 10px; border-radius:4px;
+  }
 
-  /* ---------- EXPERIENCE / TIMELINE ---------- */
-  .timeline{border-left:1px solid var(--border); margin-left:6px;}
-  .t-item{position:relative; padding:0 0 30px 26px;}
+  /* ---------- EXPERIENCE ---------- */
+  .exp-grid{display:grid; grid-template-columns:1fr 300px; gap:70px; align-items:start;}
+  .timeline{border-left:1px solid var(--line); margin-left:2px;}
+  .t-item{position:relative; padding:0 0 44px 32px;}
   .t-item:last-child{padding-bottom:0;}
   .t-item::before{
-    content:""; position:absolute; left:-6px; top:4px; width:11px; height:11px;
-    border-radius:50%; background:var(--ink); border:2px solid var(--pass);
+    content:""; position:absolute; left:-5px; top:6px; width:9px; height:9px;
+    border-radius:50%; background:var(--bg); border:1.5px solid var(--accent);
   }
-  .t-item.past::before{border-color:var(--muted);}
-  .t-head{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:6px;}
-  .t-head h3{font-size:17px;}
-  .t-date{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted);}
-  .t-role{color:var(--muted); font-size:14px; margin-bottom:10px;}
-  .t-item ul{list-style:none; color:var(--muted); font-size:14.5px;}
-  .t-item ul li{position:relative; padding-left:18px; margin-bottom:6px;}
-  .t-item ul li::before{content:"›"; position:absolute; left:0; color:var(--pass); font-family:'JetBrains Mono', monospace;}
+  section.band .t-item::before{background:var(--bg-alt);}
+  .t-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 16px; margin-bottom:6px;}
+  .t-head h3{font-size:19px; font-weight:500;}
+  .t-date{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted);}
+  .t-role{color:var(--accent); font-size:14.5px; font-weight:600; margin-bottom:12px;}
+  .t-item ul{list-style:none; color:var(--text); font-size:15px; max-width:56ch;}
+  .t-item ul li{position:relative; padding-left:16px; margin-bottom:7px;}
+  .t-item ul li::before{content:"—"; position:absolute; left:0; color:var(--muted);}
+
+  .exp-aside{
+    position:sticky; top:110px;
+    background:var(--bg-alt); border:1px solid var(--line); border-radius:4px; padding:30px 32px;
+  }
+  section.band .exp-aside{background:var(--bg);}
+  .exp-aside h3{font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-weight:500; margin-bottom:22px;}
+  .stat-row{padding:16px 0; border-bottom:1px solid var(--line);}
+  .stat-row:first-of-type{padding-top:0;}
+  .stat-row:last-child{border-bottom:none; padding-bottom:0;}
+  .stat-num{font-family:'Fraunces', serif; font-size:34px; color:var(--ink); font-weight:500; line-height:1;}
+  .stat-label{font-size:13px; color:var(--muted); margin-top:6px;}
 
   /* ---------- SKILLS ---------- */
-  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px;}
-  .skill-card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px;}
-  .skill-card h3{font-size:13px; font-family:'JetBrains Mono', monospace; text-transform:uppercase; letter-spacing:.05em; color:var(--pass); margin-bottom:12px;}
-  .skill-card ul{list-style:none; font-size:14px; color:var(--text);}
-  .skill-card ul li{padding:4px 0; display:flex; align-items:center; gap:8px;}
-  .skill-card ul li::before{content:"✓"; color:var(--pass); font-family:'JetBrains Mono', monospace; font-size:12px;}
+  .skills-grid{display:grid; grid-template-columns:repeat(6, 1fr); gap:40px 28px;}
+  .skill-group h3{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:500;
+    text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:14px;
+  }
+  .skill-group ul{list-style:none; font-size:14.5px; color:var(--text);}
+  .skill-group ul li{padding:4px 0;}
 
   /* ---------- PROJECTS ---------- */
-  .proj-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px;}
-  .proj-card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:20px; display:flex; flex-direction:column; transition:border-color .15s ease, transform .15s ease;}
-  .proj-card:hover{border-color:var(--pass); transform:translateY(-2px);}
-  .proj-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;}
-  .proj-top h3{font-size:16px;}
-  .status{font-family:'JetBrains Mono', monospace; font-size:10px; padding:3px 7px; border-radius:4px; text-transform:uppercase; font-weight:700; white-space:nowrap;}
-  .status.passed{background:rgba(74,222,148,0.12); color:var(--pass); border:1px solid rgba(74,222,148,0.35);}
-  .proj-card p{color:var(--muted); font-size:14px; flex-grow:1; margin-bottom:14px;}
-  .proj-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;}
-  .proj-tags span{font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--muted); background:var(--panel-2); padding:3px 7px; border-radius:4px;}
-  .proj-link{font-family:'JetBrains Mono', monospace; font-size:13px; font-weight:600;}
+  .proj-list{border-top:1px solid var(--line);}
+  .proj-row{
+    display:grid; grid-template-columns:320px 1fr; gap:24px;
+    padding:32px 0; border-bottom:1px solid var(--line);
+    transition:padding-left .2s ease;
+  }
+  .proj-row:hover{padding-left:8px;}
+  .proj-row h3{font-size:19px; font-weight:500; margin-bottom:4px;}
+  .proj-row .proj-tags{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted);}
+  .proj-row p{font-size:15px; margin-bottom:10px; max-width:68ch;}
+  .proj-link{font-size:14px; font-weight:700; color:var(--ink);}
+  .proj-link .arrow{display:inline-block; transition:transform .2s ease;}
+  .proj-row:hover .proj-link .arrow{transform:translateX(4px);}
+  .proj-more{margin-top:28px; font-size:14.5px;}
 
   /* ---------- CERTIFICATIONS ---------- */
-  .cert-list{display:flex; flex-direction:column; gap:12px;}
+  .cert-list{display:flex; flex-direction:column;}
   .cert-row{
-    display:flex; align-items:center; justify-content:space-between; gap:12px;
-    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
-    padding:14px 18px;
+    display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    padding:18px 0; border-bottom:1px solid var(--line);
   }
-  .cert-row .name{font-size:14.5px;}
-  .cert-row .sub{color:var(--muted); font-size:13px;}
+  .cert-row:first-child{border-top:1px solid var(--line);}
+  .cert-row .name{font-size:16px; color:var(--ink); font-weight:600;}
+  .cert-row .sub{color:var(--muted); font-size:13.5px; font-family:'IBM Plex Mono', monospace;}
+  .cert-row .stat{font-size:12.5px; font-family:'IBM Plex Mono', monospace; color:var(--accent); white-space:nowrap;}
+  .cert-row .stat.pending{color:var(--crimson);}
 
   /* ---------- CONTACT / FOOTER ---------- */
-  footer{border-top:1px solid var(--border); padding:56px 0 40px;}
-  .contact-box{
-    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
-    padding:36px; text-align:center;
-  }
-  .contact-box h2{font-size:24px; margin-bottom:10px;}
-  .contact-box p{color:var(--muted); margin-bottom:24px; font-size:15px;}
-  .contact-links{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-bottom:8px;}
-  .footnote{text-align:center; color:var(--muted); font-size:12.5px; margin-top:28px; font-family:'JetBrains Mono', monospace;}
+  footer{padding:120px 0 56px;}
+  footer h2{font-size:clamp(32px, 5.6vw, 58px); max-width:18ch; margin-bottom:38px;}
+  .contact-links{display:flex; flex-wrap:wrap; gap:16px 30px; margin-bottom:70px;}
+  .contact-links a{font-size:16px; font-weight:600; color:var(--ink); border-bottom:1px solid var(--line); padding-bottom:2px;}
+  .contact-links a:hover{border-color:var(--ink);}
+  .foot-bottom{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:24px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); font-family:'IBM Plex Mono', monospace;}
 
+  @media (max-width:1100px){
+    .skills-grid{grid-template-columns:repeat(3, 1fr);}
+    .exp-grid{grid-template-columns:1fr; gap:48px;}
+    .exp-aside{position:static;}
+    .about-grid{grid-template-columns:1fr; gap:40px;}
+  }
   @media (max-width:760px){
-    .about-grid{grid-template-columns:1fr;}
-    nav ul{gap:16px;}
-    nav ul li:nth-child(n+3){display:none;}
-    .suite-path{display:none;}
+    header.hero{padding:136px 0 76px;}
+    section{padding:68px 0;}
+    .wrap-wide{padding:0 24px;}
+    nav ul{
+      position:fixed; inset:0 0 0 auto; height:100vh; width:78vw; max-width:320px;
+      background:var(--bg-alt); flex-direction:column; justify-content:center; gap:26px;
+      padding:0 40px; transform:translateX(100%); transition:transform .3s ease;
+      border-left:1px solid var(--line); z-index:60;
+    }
+    nav ul.open{transform:translateX(0);}
+    nav ul a{font-size:17px;}
+    .nav-toggle{display:block; z-index:61; position:relative;}
+    .proj-row{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:480px){
+    .skills-grid{grid-template-columns:1fr;}
   }
   @media (prefers-reduced-motion: reduce){
-    .cursor{animation:none;}
     html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .mark svg path{transition:none; stroke-dashoffset:0;}
+    .nh-char{opacity:1; transform:none; transition:none;}
+    .hero-glow{animation:none;}
+    .hero-video{display:none;}
+    .hero .status::before{animation:none;}
   }
 </style>
 </head>
-<body>
+<body id="top">
 
-<nav>
-  <div class="wrap">
-    <div class="brand">luizmelque<span>.</span>qa</div>
-    <ul>
+<nav id="nav">
+  <div class="wrap-wide">
+    <a class="brand" href="#top" aria-label="Luiz Melque — início">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="brand-stroke" d="M9 8V27H15" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="brand-stroke" d="M19 27V8L23.5 16.5L28 8V27" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">Menu</button>
+    <ul id="navList">
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#experiencia">Experiência</a></li>
-      <li><a href="#skills">Skills</a></li>
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
@@ -253,47 +326,50 @@
 </nav>
 
 <header class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Disponível</div>
-    <h1>Luiz Melque Almeida de Jesus</h1>
-    <p class="role">QA Analyst Jr. — testes manuais, testes de API e automação com Cypress &amp; Playwright.</p>
-    <p class="loc">📍 Cruz das Almas, Bahia, Brasil — disponível para remoto</p>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-glow two" aria-hidden="true"></div>
+  <div class="hero-video" id="heroVideo" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto">
+      <source src="assets/qa-work-loop.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="wrap-wide">
+    <span class="status">Disponível para QA Jr</span>
 
-    <div class="terminal" role="img" aria-label="Terminal simulando a execução de uma suíte de testes com as principais competências de Luiz: testes manuais aprovados, testes de API aprovados, automação com Cypress e Playwright aprovada, e certificação CTFL em andamento.">
-      <div class="terminal-bar">
-        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-        <span class="terminal-title">luiz-melque - qa-suite.log</span>
-      </div>
-      <div class="terminal-body" id="terminalBody"></div>
-    </div>
+    <h1 class="hero-name" id="heroName" aria-label="Luiz Melque">Luiz Melque</h1>
+
+    <h2 class="tagline">Antes de chegar ao usuário, cada <span class="mark" id="mark1">falha
+      <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M12,52 C10,18 62,6 152,7 C246,8 292,22 288,52 C284,84 232,95 148,94 C56,93 14,82 12,52"/>
+      </svg>
+    </span> passa primeiro por mim.</h2>
+
+    <p class="role"><strong>Analista de Teste / QA Jr.</strong>, com foco em testes manuais, exploratórios e automação com Cypress e Selenium.</p>
+    <p class="loc">Cruz das Almas, Bahia — Brasil</p>
 
     <div class="hero-cta">
-      <a class="btn btn-primary" href="mailto:luizmelque.qa@gmail.com">E-mail</a>
-      <a class="btn btn-ghost" href="https://linkedin.com/in/luizmelque-qa-tester-software" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn btn-ghost" href="https://github.com/luizmelque" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-ghost" href="curriculo-luiz-melque.pdf" download>Baixar CV ↓</a>
+      <a class="btn" href="mailto:luizmelque.qa@gmail.com">Enviar e-mail</a>
+      <a class="link-ghost" href="curriculo-luiz-melque.pdf" download>Baixar currículo ↓</a>
+      <a class="link-ghost" href="https://linkedin.com/in/luizmelque-qa-tester-software" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link-ghost" href="https://github.com/luizmelque" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </header>
 
 <section id="sobre">
-  <div class="wrap">
-    <div class="suite-head">
-      <h2>Sobre</h2>
-      <span class="suite-tag">passed</span>
-      <span class="suite-path mono">suites/about.spec</span>
+  <div class="wrap-wide reveal">
+    <div class="sec-head">
+      <span class="eyebrow">Sobre</span>
+      <h2>O olhar de quem já viu o sistema quebrar por dentro</h2>
     </div>
     <div class="about-grid">
-      <div>
-        <p>Sou estudante de <strong>Análise e Desenvolvimento de Sistemas</strong> (UNIFACS, conclusão prevista em 2026) e atuo em <strong>QA</strong>, com foco em testes manuais, exploratórios, análise de requisitos e automação básica com Selenium e Cypress. Tenho vivência em ambientes ágeis (Scrum) e estou em preparação para a certificação <strong>CTFL (ISTQB)</strong>.</p>
-        <p><strong>Objetivo:</strong> uma posição como Analista de Teste / QA Jr, contribuindo com validação de processos e qualidade das entregas.</p>
-        <div class="diff-box">
-          <span class="tag">Diferencial</span>
-          <p>Antes e durante a migração para QA, administrei uma loja do ramo agropecuário por 1 ano (PDV, ERP, estoque e rotinas financeiras) e atuo como impressor digital, fazendo controle de qualidade de arquivos e materiais antes da entrega. Foi identificando falhas e inconsistências nesses sistemas de gestão, no dia a dia, que nasceu meu interesse por testes de software.</p>
-        </div>
+      <div class="about">
+        <p>Sou estudante de <strong>Análise e Desenvolvimento de Sistemas</strong> (UNIFACS, conclusão prevista para 2026) e atuo em <strong>Qualidade de Software</strong>, testando com atenção antes que o problema chegue a quem usa. Meu trabalho é majoritariamente manual e exploratório, mas também escrevo automações básicas com Selenium e Cypress — e estou me preparando para a certificação <strong>CTFL (ISTQB)</strong>.</p>
+        <p>Cheguei até aqui por um caminho pouco comum. Antes de migrar para QA, administrei por um ano uma loja do ramo agropecuário — PDV, ERP, estoque e rotina financeira, todo santo dia. Foi ali, encontrando falha atrás de falha nesses sistemas de gestão, que percebi que sabia enxergar o que estava quebrado antes de qualquer outra pessoa notar. Hoje aplico essa mesma atenção ao software: entendo o requisito, imagino onde ele pode falhar, e provo — com evidência — se falhou.</p>
+        <p>Atualmente sou voluntário em QA no <strong>Instituto Residência Travessia</strong> e trabalho como impressor digital na <strong>Graf Gráfica</strong>, onde faço controle de qualidade de arquivos antes de qualquer material seguir para impressão.</p>
       </div>
-      <div>
-        <div class="side-card">
+      <div class="about-side">
+        <div class="meta-list">
           <h3>Soft skills</h3>
           <div class="pill-list">
             <span class="pill">Pensamento analítico</span>
@@ -304,111 +380,108 @@
             <span class="pill">Organização</span>
           </div>
         </div>
-        <div class="side-card">
+        <div class="meta-list">
           <h3>Info</h3>
-          <div class="meta-row"><span>Inglês</span><span>Intermediário</span></div>
-          <div class="meta-row"><span>Metodologias</span><span>Scrum, SDLC</span></div>
-          <div class="meta-row"><span>Formação</span><span>ADS (UNIFACS) — 2026</span></div>
+          <div class="meta-row"><span>Idiomas</span><span>Português nativo · Inglês intermediário</span></div>
+          <div class="meta-row"><span>Metodologias</span><span>Scrum · SDLC</span></div>
+          <div class="meta-row"><span>Formação</span><span>ADS — UNIFACS, 2026</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="experiencia">
-  <div class="wrap">
-    <div class="suite-head">
-      <h2>Experiência</h2>
-      <span class="suite-tag">passed</span>
-      <span class="suite-path mono">suites/experience.spec</span>
+<section id="experiencia" class="band">
+  <div class="wrap-wide reveal">
+    <div class="sec-head">
+      <span class="eyebrow">Experiência</span>
+      <h2>Trajetória</h2>
     </div>
-    <div class="timeline">
-      <div class="t-item">
-        <div class="t-head">
-          <h3>Instituto Residência Travessia</h3>
-          <span class="t-date">mar 2026 — atual</span>
+    <div class="exp-grid">
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-head">
+            <h3>Instituto Residência Travessia</h3>
+            <span class="t-date mono">mar 2026 — atual</span>
+          </div>
+          <p class="t-role">Voluntário em Qualidade de Software (QA) · Remoto</p>
+          <ul>
+            <li>Testes manuais e exploratórios em projetos sociais e digitais da instituição</li>
+            <li>Análise de requisitos e criação de casos de teste</li>
+            <li>Registro e gestão de defeitos em ferramentas de controle de qualidade</li>
+          </ul>
         </div>
-        <p class="t-role">Voluntário em Qualidade de Software (QA) · Remoto</p>
-        <ul>
-          <li>Testes manuais e exploratórios em projetos sociais e digitais da instituição</li>
-          <li>Análise de requisitos e criação de casos de teste</li>
-          <li>Registro e gestão de defeitos em ferramentas de controle de qualidade</li>
-          <li>Atuação em ambiente ágil, com ciclos de validação iterativos</li>
-        </ul>
-      </div>
-      <div class="t-item">
-        <div class="t-head">
-          <h3>Graf Gráfica</h3>
-          <span class="t-date">jun 2024 — atual</span>
+        <div class="t-item">
+          <div class="t-head">
+            <h3>Graf Gráfica</h3>
+            <span class="t-date mono">jun 2024 — atual</span>
+          </div>
+          <p class="t-role">Impressor Digital · Cruz das Almas – BA</p>
+          <ul>
+            <li>Controle de qualidade de arquivos antes da impressão — cores, dimensões, resolução</li>
+            <li>Checagem de acabamento e identificação de falhas antes da entrega ao cliente</li>
+            <li>Gestão da fila de impressão e das ordens de serviço</li>
+          </ul>
         </div>
-        <p class="t-role">Impressor Digital · Cruz das Almas - BA</p>
-        <ul>
-          <li>Controle de qualidade de arquivos antes da impressão (cores, dimensões, resolução)</li>
-          <li>Checagem de acabamento e identificação de falhas antes da entrega ao cliente</li>
-          <li>Gestão da fila de impressão e das ordens de serviço</li>
-        </ul>
-      </div>
-      <div class="t-item past">
-        <div class="t-head">
-          <h3>Pandora Rações (Agropet)</h3>
-          <span class="t-date">jan 2023 — jan 2024</span>
+        <div class="t-item">
+          <div class="t-head">
+            <h3>Pandora Rações (Agropet)</h3>
+            <span class="t-date mono">jan 2023 — jan 2024</span>
+          </div>
+          <p class="t-role">Proprietário e Gestor · Cruz das Almas – BA</p>
+          <ul>
+            <li>Administração completa da loja, com uso diário de PDV e ERP</li>
+            <li>Gestão de estoque, frente de caixa e rotinas financeiras/contábeis</li>
+            <li>Identificação de falhas no sistema de gestão — o que despertou o interesse por testes de software</li>
+          </ul>
+
         </div>
-        <p class="t-role">Proprietário e Gestor · Cruz das Almas - BA</p>
-        <ul>
-          <li>Administração completa da loja, com uso diário de PDV e ERP</li>
-          <li>Gestão de estoque, frente de caixa e rotinas financeiras/contábeis</li>
-          <li>Identificação de falhas no sistema de gestão — o que despertou o interesse por testes de software</li>
-        </ul>
       </div>
-      <div class="t-item past">
-        <div class="t-head">
-          <h3>Hiper São Paulo</h3>
-          <span class="t-date">jul 2022 — out 2022</span>
+      <aside class="exp-aside">
+        <h3>Panorama</h3>
+        <div class="stat-row">
+          <div class="stat-num">3</div>
+          <div class="stat-label">posições ocupadas desde 2022</div>
         </div>
-        <p class="t-role">Separador de Mercadorias / Frente de Caixa (PDV) · Cruz das Almas - BA</p>
-        <ul>
-          <li>Registro de vendas, formas de pagamento e emissão de cupom fiscal</li>
-          <li>Conferência de caixa e tratamento de erros de leitura/registro de produtos</li>
-        </ul>
-      </div>
+        <div class="stat-row">
+          <div class="stat-num">~1 ano</div>
+          <div class="stat-label">de trajetória em Qualidade</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-num">1</div>
+          <div class="stat-label">migração de carreira — de gestão de loja para QA</div>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
 
 <section id="skills">
-  <div class="wrap">
-    <div class="suite-head">
-      <h2>Skills</h2>
-      <span class="suite-tag">passed</span>
-      <span class="suite-path mono">suites/skills.spec</span>
+  <div class="wrap-wide reveal">
+    <div class="sec-head">
+      <span class="eyebrow">Skills</span>
+      <h2>O que eu uso no dia a dia</h2>
     </div>
     <div class="skills-grid">
-      <div class="skill-card">
+      <div class="skill-group">
         <h3>Testes &amp; QA</h3>
         <ul>
-          <li>Testes manuais, funcionais, exploratórios</li>
+          <li>Testes manuais e funcionais</li>
+          <li>Testes exploratórios</li>
           <li>Testes de regressão</li>
           <li>Criação e execução de casos de teste</li>
           <li>Registro e gestão de bugs</li>
         </ul>
       </div>
-      <div class="skill-card">
-        <h3>Automação (nível básico)</h3>
+      <div class="skill-group">
+        <h3>Automação</h3>
         <ul>
           <li>Selenium WebDriver</li>
           <li>Cypress</li>
           <li>Python &amp; Pytest</li>
         </ul>
       </div>
-      <div class="skill-card">
-        <h3>Sistemas de negócio</h3>
-        <ul>
-          <li>PDV (frente de caixa)</li>
-          <li>ERP &amp; controle de estoque</li>
-          <li>Rotinas financeiras/contábeis</li>
-        </ul>
-      </div>
-      <div class="skill-card">
+      <div class="skill-group">
         <h3>Ferramentas</h3>
         <ul>
           <li>Jira &amp; Trello</li>
@@ -417,7 +490,15 @@
           <li>Excel / Google Sheets</li>
         </ul>
       </div>
-      <div class="skill-card">
+      <div class="skill-group">
+        <h3>Sistemas de negócio</h3>
+        <ul>
+          <li>PDV (frente de caixa)</li>
+          <li>ERP &amp; controle de estoque</li>
+          <li>Rotinas financeiras/contábeis</li>
+        </ul>
+      </div>
+      <div class="skill-group">
         <h3>Tecnologias de apoio</h3>
         <ul>
           <li>SQL básico</li>
@@ -425,7 +506,7 @@
           <li>HTML básico</li>
         </ul>
       </div>
-      <div class="skill-card">
+      <div class="skill-group">
         <h3>Metodologias</h3>
         <ul>
           <li>Scrum &amp; ágil</li>
@@ -436,194 +517,248 @@
   </div>
 </section>
 
-<section id="projetos">
-  <div class="wrap">
-    <div class="suite-head">
-      <h2>Projetos</h2>
-      <span class="suite-tag">passed</span>
-      <span class="suite-path mono">suites/projects.spec</span>
+<section id="projetos" class="band">
+  <div class="wrap-wide reveal">
+    <div class="sec-head">
+      <span class="eyebrow">Projetos</span>
+      <h2>Testes que já executei</h2>
     </div>
-    <div class="proj-grid">
+    <div class="proj-list">
 
-      <div class="proj-card">
-        <div class="proj-top">
-          <h3>Projeto Shopee (Simulado)</h3>
-          <span class="status passed">passed</span>
+      <div class="proj-row">
+        <div>
+          <h3>Shopee — Testes Manuais</h3>
+          <span class="proj-tags">Manual · UX</span>
         </div>
-        <p>Testes manuais funcionais e exploratórios em app simulando e-commerce: plano de testes, casos de teste, relatórios de bugs com evidências e priorização por severidade, além de automação básica de login com Selenium e Python.</p>
-        <div class="proj-tags"><span>Selenium</span><span>Python</span><span>Testes manuais</span></div>
-        <a class="proj-link" href="https://github.com/luizmelque" target="_blank" rel="noopener">Ver repositório →</a>
+        <div>
+          <p>Projeto completo de testes manuais em plataforma de e-commerce: plano de testes, casos de teste, relatório de bugs, análise de UX e métricas de qualidade.</p>
+          <a class="proj-link" href="https://github.com/luizmelque/qa-shopee-manual-testing" target="_blank" rel="noopener">Ver repositório <span class="arrow">→</span></a>
+        </div>
       </div>
 
-      <div class="proj-card">
-        <div class="proj-top">
-          <h3>SauceDemo App</h3>
-          <span class="status passed">passed</span>
+      <div class="proj-row">
+        <div>
+          <h3>Shineray Brasil — Análise de Site</h3>
+          <span class="proj-tags">Manual · Exploratório</span>
         </div>
-        <p>Testes exploratórios e funcionais nos fluxos de login, carrinho e checkout, com automação de login em Cypress e relatório final com evidências visuais e recomendações.</p>
-        <div class="proj-tags"><span>Cypress</span><span>Testes exploratórios</span></div>
-        <a class="proj-link" href="https://github.com/luizmelque" target="_blank" rel="noopener">Ver repositório →</a>
+        <div>
+          <p>Testes funcionais e exploratórios no site da Shineray Brasil, com casos de teste, evidências e um bug report para um defeito crítico real.</p>
+          <a class="proj-link" href="https://github.com/luizmelque/qa-shineray-site-analysis" target="_blank" rel="noopener">Ver repositório <span class="arrow">→</span></a>
+        </div>
       </div>
 
-      <div class="proj-card">
-        <div class="proj-top">
-          <h3>Checklist &amp; Matriz de Testes — Login</h3>
-          <span class="status passed">passed</span>
+      <div class="proj-row">
+        <div>
+          <h3>SauceDemo — Automação Cypress</h3>
+          <span class="proj-tags">Cypress · JavaScript</span>
         </div>
-        <p>Checklist e matriz de testes de login e cadastro baseados em requisitos funcionais e critérios de aceitação, com registro e gestão de defeitos em Jira e Trello.</p>
-        <div class="proj-tags"><span>Jira</span><span>Trello</span><span>Documentação</span></div>
-        <a class="proj-link" href="https://github.com/luizmelque" target="_blank" rel="noopener">Ver repositório →</a>
+        <div>
+          <p>Automação end-to-end com Cypress usando Page Object Model, cobrindo login, carrinho e checkout de uma aplicação de e-commerce demo.</p>
+          <a class="proj-link" href="https://github.com/luizmelque/qa-automation-cypress-saucedemo" target="_blank" rel="noopener">Ver repositório <span class="arrow">→</span></a>
+        </div>
       </div>
 
-      <div class="proj-card">
-        <div class="proj-top">
-          <h3>Portfolio QA</h3>
-          <span class="status passed">passed</span>
+      <div class="proj-row">
+        <div>
+          <h3>SauceDemo — Automação Selenium</h3>
+          <span class="proj-tags">Python · Selenium</span>
         </div>
-        <p>Este portfólio, hospedado no GitHub Pages, reunindo experiência, skills e projetos de QA.</p>
-        <div class="proj-tags"><span>HTML/CSS</span><span>GitHub Pages</span></div>
-        <a class="proj-link" href="https://github.com/luizmelque" target="_blank" rel="noopener">Ver repositório →</a>
+        <div>
+          <p>Prova de conceito de automação em Python + Selenium para o fluxo de login da SauceDemo.</p>
+          <a class="proj-link" href="https://github.com/luizmelque/qa-automation-selenium-saucedemo" target="_blank" rel="noopener">Ver repositório <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="proj-row">
+        <div>
+          <h3>Relatório de Testes de API</h3>
+          <span class="proj-tags">API · Postman</span>
+        </div>
+        <div>
+          <p>Testes funcionais e exploratórios de uma API REST, executados via Postman, com bugs reais encontrados e documentados.</p>
+          <a class="proj-link" href="https://github.com/luizmelque/qa-challenge-api-report" target="_blank" rel="noopener">Ver repositório <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="proj-row">
+        <div>
+          <h3>Matriz de Testes — Login</h3>
+          <span class="proj-tags">Documentação</span>
+        </div>
+        <div>
+          <p>Matriz de testes cobrindo cenários de login para uma aplicação de e-commerce demo (SauceDemo), do requisito ao critério de aceitação.</p>
+          <a class="proj-link" href="https://github.com/luizmelque/qa-test-matrix-login-saucedemo" target="_blank" rel="noopener">Ver repositório <span class="arrow">→</span></a>
+        </div>
       </div>
 
     </div>
-    <p class="footnote" style="text-align:left; margin-top:18px;">// atualize os links acima para apontar direto para cada repositório</p>
+    <p class="proj-more"><a class="link-ghost" href="https://github.com/luizmelque?tab=repositories" target="_blank" rel="noopener">Ver todos os repositórios no GitHub →</a></p>
   </div>
 </section>
 
 <section id="certificacoes">
-  <div class="wrap">
-    <div class="suite-head">
-      <h2>Formação &amp; certificações</h2>
-      <span class="suite-tag pending">in progress</span>
-      <span class="suite-path mono">suites/certifications.spec</span>
+  <div class="wrap-wide reveal">
+    <div class="sec-head">
+      <span class="eyebrow">Formação &amp; certificações</span>
+      <h2>Estudo contínuo</h2>
     </div>
-    <div class="cert-list">
-      <div class="cert-row">
-        <div>
-          <div class="name">Análise e Desenvolvimento de Sistemas (Tecnólogo)</div>
-          <div class="sub">UNIFACS — conclusão prevista em 2026</div>
+    <div class="wrap" style="padding:0; max-width:900px; margin:0;">
+      <div class="cert-list">
+        <div class="cert-row">
+          <div>
+            <div class="name">Análise e Desenvolvimento de Sistemas (Tecnólogo)</div>
+            <div class="sub">UNIFACS</div>
+          </div>
+          <span class="stat">cursando — 2026</span>
         </div>
-        <span class="status passed">cursando</span>
-      </div>
-      <div class="cert-row">
-        <div>
-          <div class="name">CTFL — ISTQB Foundation Level</div>
-          <div class="sub">Curso preparatório com Leonardo Carvalho</div>
+        <div class="cert-row">
+          <div>
+            <div class="name">CTFL — ISTQB Foundation Level</div>
+            <div class="sub">Curso preparatório com Leonardo Carvalho</div>
+          </div>
+          <span class="stat pending">em andamento</span>
         </div>
-        <span class="status" style="background:rgba(232,179,57,0.12); color:var(--pending); border:1px solid rgba(232,179,57,0.35);">em andamento</span>
-      </div>
-      <div class="cert-row">
-        <div>
-          <div class="name">Testes de Software para Iniciantes</div>
-          <div class="sub">Udemy</div>
+        <div class="cert-row">
+          <div>
+            <div class="name">Testes de Software para Iniciantes</div>
+            <div class="sub">Udemy</div>
+          </div>
+          <span class="stat">concluído</span>
         </div>
-        <span class="status passed">concluído</span>
-      </div>
-      <div class="cert-row">
-        <div>
-          <div class="name">Qualidade de Software</div>
-          <div class="sub">Processos de qualidade, boas práticas, ciclo de testes e SDLC</div>
+        <div class="cert-row">
+          <div>
+            <div class="name">Qualidade de Software</div>
+            <div class="sub">Processos de qualidade, boas práticas, ciclo de testes e SDLC</div>
+          </div>
+          <span class="stat">concluído</span>
         </div>
-        <span class="status passed">concluído</span>
-      </div>
-      <div class="cert-row">
-        <div>
-          <div class="name">QA Manual</div>
-          <div class="sub">Rafaella Ballerini</div>
+        <div class="cert-row">
+          <div>
+            <div class="name">QA Manual</div>
+            <div class="sub">Rafaella Ballerini</div>
+          </div>
+          <span class="stat">concluído</span>
         </div>
-        <span class="status passed">concluído</span>
       </div>
     </div>
   </div>
 </section>
 
 <footer id="contato">
-  <div class="wrap">
-    <div class="contact-box">
-      <h2>Vamos conversar?</h2>
-      <p>Aberto a oportunidades como QA Júnior — remoto, híbrido ou presencial em Salvador.</p>
-      <div class="contact-links">
-        <a class="btn btn-primary" href="mailto:luizmelque.qa@gmail.com">luizmelque.qa@gmail.com</a>
-        <a class="btn btn-ghost" href="https://linkedin.com/in/luizmelque-qa-tester-software" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://github.com/luizmelque" target="_blank" rel="noopener">GitHub</a>
-      </div>
+  <div class="wrap-wide reveal">
+    <span class="eyebrow">Contato</span>
+    <h2>Pronto para <span class="mark" id="mark2">testar
+      <svg viewBox="0 0 260 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M10,48 C8,16 54,5 130,6 C210,7 252,20 248,48 C244,78 198,88 128,87 C50,86 12,76 10,48"/>
+      </svg>
+    </span> o próximo projeto com você.</h2>
+    <div class="contact-links">
+      <a href="mailto:luizmelque.qa@gmail.com">luizmelque.qa@gmail.com</a>
+      <a href="https://linkedin.com/in/luizmelque-qa-tester-software" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/luizmelque" target="_blank" rel="noopener">GitHub</a>
+      <a href="curriculo-luiz-melque.pdf" download>Currículo (PDF)</a>
     </div>
-    <p class="footnote"> Obrigado por visitar </p>
+    <div class="foot-bottom">
+      <span>Luiz Melque Almeida de Jesus — Cruz das Almas, BA</span>
+      <span>Aberto a oportunidades remotas, híbridas ou Presenciais</span>
+    </div>
   </div>
 </footer>
 
 <script>
 (function(){
-  const body = document.getElementById('terminalBody');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const command = "npm test -- --suite=luiz-melque";
-  const results = [
-    {type:'pass', text:'Testes manuais (funcionais, exploratórios, regressão)'},
-    {type:'pass', text:'Testes de API com Postman'},
-    {type:'pass', text:'Automação com Cypress & Playwright'},
-    {type:'pending', text:'Certificação CTFL (ISTQB) — em andamento'},
-  ];
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
 
-  function renderStatic(){
-    let html = `<div class="terminal-line"><span class="prompt-char">$</span> <span class="cmd-text">${command}</span></div>`;
-    results.forEach(r=>{
-      const icon = r.type === 'pass' ? '✓' : '⧗';
-      html += `<div class="out-line ${r.type}"><span class="icon">${icon}</span><span class="label">${r.text}</span></div>`;
-    });
-    html += `<div class="summary-line">3 passed, 1 in progress — <b>ready for opportunities</b></div>`;
-    body.innerHTML = html;
+  // Mobile nav toggle
+  const toggle = document.getElementById('navToggle');
+  const list = document.getElementById('navList');
+  toggle.addEventListener('click', () => {
+    const open = list.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+    toggle.textContent = open ? 'Fechar' : 'Menu';
+  });
+  list.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    list.classList.remove('open');
+    toggle.setAttribute('aria-expanded', false);
+    toggle.textContent = 'Menu';
+  }));
+
+  // Pause the background hero video when it's scrolled out of view
+  const heroVideoWrap = document.getElementById('heroVideo');
+  if(heroVideoWrap){
+    const vid = heroVideoWrap.querySelector('video');
+    if(vid){
+      const vidIo = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){ vid.play().catch(()=>{}); }
+          else { vid.pause(); }
+        });
+      }, {threshold:0});
+      vidIo.observe(heroVideoWrap);
+    }
   }
+
+  // Stagger-split the hero name into characters for the reveal animation
+  const nameEl = document.getElementById('heroName');
+  if(nameEl && !reduced){
+    const words = nameEl.textContent.trim().split(' ');
+    nameEl.textContent = '';
+    words.forEach((word, wi) => {
+      const wordSpan = document.createElement('span');
+      wordSpan.className = 'nh-word';
+      wordSpan.setAttribute('aria-hidden', 'true');
+      [...word].forEach((ch, ci) => {
+        const charSpan = document.createElement('span');
+        charSpan.className = 'nh-char';
+        charSpan.textContent = ch;
+        charSpan.style.transitionDelay = ((wi * 5 + ci) * 26) + 'ms';
+        wordSpan.appendChild(charSpan);
+      });
+      nameEl.appendChild(wordSpan);
+      if(wi < words.length - 1) nameEl.appendChild(document.createTextNode(' '));
+    });
+    requestAnimationFrame(() => {
+      setTimeout(() => nameEl.classList.add('revealed'), 120);
+    });
+  }
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const markEls = document.querySelectorAll('.mark');
 
   if(reduced){
-    renderStatic();
-    return;
+    revealEls.forEach(el => el.classList.add('in'));
+    markEls.forEach(el => el.classList.add('inked'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15});
+    revealEls.forEach(el => io.observe(el));
+
+    const markIo = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('inked');
+          markIo.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.6});
+    markEls.forEach(el => markIo.observe(el));
+
+    // Hero mark inks in shortly after load regardless of scroll position
+    setTimeout(() => document.getElementById('mark1').classList.add('inked'), 900);
   }
-
-  let i = 0;
-  const cmdLine = document.createElement('div');
-  cmdLine.className = 'terminal-line';
-  cmdLine.innerHTML = '<span class="prompt-char">$</span> <span class="cmd-text"></span><span class="cursor"></span>';
-  body.appendChild(cmdLine);
-  const cmdSpan = cmdLine.querySelector('.cmd-text');
-
-  function typeCmd(){
-    if(i < command.length){
-      cmdSpan.textContent += command.charAt(i);
-      i++;
-      setTimeout(typeCmd, 38);
-    } else {
-      cmdLine.querySelector('.cursor').remove();
-      setTimeout(printResults, 300);
-    }
-  }
-
-  let r = 0;
-  function printResults(){
-    if(r < results.length){
-      const item = results[r];
-      const line = document.createElement('div');
-      line.className = `out-line ${item.type}`;
-      line.style.opacity = '0';
-      line.style.transition = 'opacity .25s ease';
-      const icon = item.type === 'pass' ? '✓' : '⧗';
-      line.innerHTML = `<span class="icon">${icon}</span><span class="label">${item.text}</span>`;
-      body.appendChild(line);
-      requestAnimationFrame(()=>{ line.style.opacity = '1'; });
-      r++;
-      setTimeout(printResults, 260);
-    } else {
-      const summary = document.createElement('div');
-      summary.className = 'summary-line';
-      summary.style.opacity = '0';
-      summary.style.transition = 'opacity .3s ease';
-      summary.innerHTML = '3 passed, 1 in progress — <b>ready for opportunities</b>';
-      body.appendChild(summary);
-      requestAnimationFrame(()=>{ summary.style.opacity = '1'; });
-    }
-  }
-
-  setTimeout(typeCmd, 400);
 })();
 </script>
 
